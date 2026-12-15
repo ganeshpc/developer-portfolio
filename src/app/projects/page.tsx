@@ -18,7 +18,7 @@ export default function ProjectsPage() {
           Work I can show in public.
         </h1>
         <p className="mt-5 max-w-2xl text-[15px] leading-7 text-secondary sm:text-base">
-          Five repositories. The descriptions stay inside what the code and the
+          Three repositories. The descriptions stay inside what the code and the
           project notes actually say. Company work that is not public is not
           listed here.
         </p>

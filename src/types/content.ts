@@ -1,4 +1,4 @@
-export type ProjectCategory = "backend" | "full-stack" | "systems";
+export type ProjectCategory = "ai" | "backend" | "full-stack" | "systems";
 
 export type ProjectLink = {
   label: string;

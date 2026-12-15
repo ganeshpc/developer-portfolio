@@ -8,7 +8,7 @@ import { publicPath, siteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Ganesh Chincholkar is a software engineer in Pune. He has worked at xAI, Citi, Siemens Industry Software, and Inkoop.",
+    "Ganesh Chincholkar is a backend and applied AI engineer in Pune. He has worked at Citi, xAI, Siemens Industry Software, and Inkoop.",
   ...(siteUrl ? { alternates: { canonical: "/about" } } : {}),
 };
 
@@ -24,16 +24,17 @@ export default function AboutPage() {
             </h1>
             <div className="mt-6 max-w-xl space-y-4 text-[15px] leading-7 text-secondary sm:text-base sm:leading-7">
               <p>
-                Most of my work is the server side of a product: batch jobs,
-                file services, REST APIs, and the data those APIs have to keep
-                straight. The interface matters, and it is not the whole job.
+                Most of my work is the server side of a product: microservices,
+                REST APIs, and the data they have to keep straight. Lately it
+                has also been applied AI: LLM-powered tools that take hours of
+                manual work down to minutes.
               </p>
               <p>
-                Since January 2021 that has meant a Vue product at Inkoop, four
-                years of full-stack product work at Siemens, Java batch systems
-                at Citi, and coding data for model training at xAI. Public
-                repositories are where a design can be read without a company
-                boundary.
+                Since January 2021 that has meant a data visualization product
+                at Inkoop, four years of full-stack product work at Siemens,
+                Java microservices and an LLM agent at Citi, and evaluating
+                AI-generated code at xAI. Public repositories are where a design
+                can be read without a company boundary.
               </p>
             </div>
             <div className="mt-7">
@@ -62,25 +63,31 @@ export default function AboutPage() {
           </h2>
           <div className="mt-4 space-y-4 text-base leading-7 text-secondary">
             <p>
-              At Citi the batch migration was a framework problem: scheduling,
-              retries, and monitoring had to move off a licensed modeler and
-              onto Spring Batch without dropping the jobs that already ran.
-              The notification system was the same kind of problem at a smaller
-              scale. A failed send had to be retried, and a batch of failures
-              had to be reprocessed, or the message never reached the user.
+              At Citi I started an LLM-powered agent for incident
+              investigation, because engineers spent 2–3 hours digging through
+              logs, job history, and releases after every batch failure. I led
+              it through UAT, where it produced a report in about 10 minutes
+              and found the correct root cause in 7 of 10 test failures. I also
+              owned the email notification microservice end to end: failed
+              sends from Kafka events had to be retried and reprocessed, or the
+              message never reached the user.
             </p>
             <p>
-              At Siemens the 3D viewer and the PLMX file service had to agree
+              At Siemens I built an LLM-based service plan generator: the model
+              proposes candidate plans from product data, and users pick one
+              and refine it, which halved the time they spent. The 3D viewer and
+              the PLMX file service had to agree
               on what a file was and how fast it could be shown. A cache file
               server sat beside that, because large uploads are not the same
               traffic as a page of metadata. Docker and the Linux pipelines
               were how those services actually shipped.
             </p>
             <p>
-              The public projects follow the same habit. The workflow engine
-              keeps PostgreSQL as the record of a saga and uses Kafka only when
-              a worker has to take the next step. Deployer does not build
-              inside the request that started the build.
+              The public projects follow the same habit. The incident
+              investigation platform only reads and reports, and every claim in
+              its report cites evidence. The workflow engine keeps PostgreSQL as
+              the record of a saga and uses Kafka only when a worker has to take
+              the next step.
             </p>
           </div>
         </section>
@@ -91,11 +98,12 @@ export default function AboutPage() {
           </h2>
           <div className="mt-4 space-y-4 text-base leading-7 text-secondary">
             <p>
-              Most recently I was a fullstack engineering specialist at xAI, from
-              January to September 2026. Before that I was a Java fullstack
-              developer at Citi from June 2025, a software engineer at Siemens
-              Industry Software from July 2021 to June 2025, and a fullstack
-              intern at Inkoop from January to June 2021.
+              I was a Java fullstack developer at Citi from June 2025 to
+              October 2026. From January to October 2026 I also worked with xAI
+              as an independent contractor, evaluating AI-generated code. Before
+              that I was a software engineer at Siemens Industry Software from
+              July 2021 to June 2025, and a fullstack intern at Inkoop from
+              January to June 2021.
             </p>
             <p>
               {education.credential} at {education.school}, {education.period},
@@ -141,9 +149,8 @@ export default function AboutPage() {
             Learning in public
           </h2>
           <p className="mt-4 text-base leading-7 text-secondary">
-            The repositories are the record: a workflow engine, a deployment
-            pipeline, a key-value store, a price tracker, and a planning-poker
-            app a team can open in a browser.
+            The repositories are the record: an AI incident investigation
+            platform, a distributed workflow engine, and a deployment pipeline.
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             <li>

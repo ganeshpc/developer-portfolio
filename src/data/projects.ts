@@ -1,12 +1,109 @@
 import type { Project, ProjectCategory } from "@/types/content";
 
 export const categoryLabels: Record<ProjectCategory, string> = {
+  ai: "Applied AI",
   backend: "Backend",
   "full-stack": "Full stack",
   systems: "Systems",
 };
 
 export const projects: Project[] = [
+  {
+    slug: "ai-incident-investigation-platform",
+    title: "AI Incident Investigation Platform",
+    summary:
+      "An LLM-assisted platform that gathers evidence about a failed batch job and writes a report that cites it.",
+    description:
+      "A public rebuild, on synthetic data, of the incident investigation agent I started and led at Citi.",
+    period: "2026",
+    role: "Personal project",
+    categories: ["ai", "backend"],
+    featured: true,
+    technologies: ["Python", "LangGraph", "FastAPI", "Spring Boot", "React", "PostgreSQL"],
+    links: [
+      {
+        label: "Source",
+        href: "https://github.com/ganeshpc/ai-incident-investigation-platform",
+      },
+    ],
+    flow: [
+      {
+        title: "React UI",
+        detail: "Where an engineer submits a failed job or workflow to investigate.",
+      },
+      {
+        title: "Spring Boot API",
+        detail: "Stores the investigation in PostgreSQL and collects evidence through connectors.",
+      },
+      {
+        title: "Evidence sources",
+        detail: "Scheduler history, application logs, Git history, release records, and runbooks.",
+      },
+      {
+        title: "FastAPI + LangGraph",
+        detail: "The Python service for the model workflow that turns evidence into a report.",
+      },
+    ],
+    diagramCaption:
+      "The planned shape. The API, the database, and the synthetic evidence connectors are built; the model workflow and the report screens are the next phases.",
+    sections: [
+      {
+        heading: "Problem and context",
+        paragraphs: [
+          "When a batch job fails, the first hours go to digging: reading logs, checking the job's history, and finding out what was released recently. At Citi I started and led an LLM-powered agent that did that digging. In UAT it cut investigation time from 2–3 hours to about 10 minutes and found the correct root cause in 7 of 10 test failures.",
+          "That code belongs to Citi. This repository rebuilds the idea in the open, on synthetic data, so the design can be read without a company boundary.",
+        ],
+      },
+      {
+        heading: "My contribution",
+        paragraphs: [
+          "This is a personal project. I am designing and building all of it: the Spring Boot API, the evidence connectors, the Python AI service, and the React UI.",
+        ],
+      },
+      {
+        heading: "System architecture",
+        paragraphs: [
+          "An engineer submits a failed batch job or workflow. The Spring Boot API stores the investigation in PostgreSQL, with the schema managed by Flyway, and collects evidence from several sources through connectors. Each connector runs on fixtures by default and can be switched to a documented read-only API once one is configured.",
+          "A separate Python service, built with FastAPI and LangGraph, runs the model workflow: build a timeline from the evidence, then write a report that cites that evidence and says what is still uncertain.",
+        ],
+      },
+      {
+        heading: "Key engineering decisions",
+        paragraphs: [],
+        decisions: [
+          {
+            title: "Read-only by design",
+            body: "The platform never starts, stops, or repairs a job, and it does not change case state. It investigates and reports.",
+          },
+          {
+            title: "Every claim cites evidence",
+            body: "The report points back to the log lines, job runs, and releases it used, and states what it could not confirm.",
+          },
+          {
+            title: "Synthetic data says so",
+            body: "A synthetic adapter must label itself synthetic, and it is never described as a vendor integration.",
+          },
+          {
+            title: "Java for the record, Python for the model",
+            body: "The system of record stays in Spring Boot and PostgreSQL. The LLM workflow lives in Python, where the agent tooling is.",
+          },
+        ],
+      },
+      {
+        heading: "Challenges and trade-offs",
+        paragraphs: [
+          "The model workflow and the report screens are still being built. I list them as in progress rather than describe them as done.",
+          "A local run is not a production-readiness claim, and the platform does not watch production or open incidents by itself.",
+        ],
+      },
+      {
+        heading: "Results",
+        paragraphs: [
+          "The numbers above are from the Citi agent in UAT. This public rebuild has no published accuracy or timing figures yet.",
+        ],
+      },
+    ],
+  },
   {
     slug: "distributed-workflow-engine",
     title: "Distributed Workflow Engine",
@@ -196,269 +293,11 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    slug: "planning-with-poker",
-    title: "Planning with Poker",
-    summary:
-      "A planning-poker room where a team votes on story points without seeing each other's cards until the reveal.",
-    description:
-      "An open-source React app for estimation meetings. Votes stay hidden, then the room sees them together.",
-    period: "Dec 2023 – Mar 2024",
-    role: "Personal project",
-    categories: ["full-stack"],
-    featured: true,
-    technologies: ["React", "Firebase", "JavaScript"],
-    links: [
-      {
-        label: "Live",
-        href: "https://planning-with-poker.web.app",
-      },
-      {
-        label: "Source",
-        href: "https://github.com/ganeshpc/planningwithpoker",
-      },
-    ],
-    flow: [
-      {
-        title: "Room",
-        detail: "A team opens one session for the story they are estimating.",
-      },
-      {
-        title: "Hidden votes",
-        detail: "Each person picks a card. The numbers stay private until reveal.",
-      },
-      {
-        title: "Reveal",
-        detail: "The room sees the votes together, which is the point of planning poker.",
-      },
-    ],
-    diagramCaption:
-      "Firebase is the realtime store, so a vote written by one person shows up for the rest of the room.",
-    sections: [
-      {
-        heading: "Problem and context",
-        paragraphs: [
-          "Estimation meetings go badly when people see each other's numbers before they have chosen. The first number anchors the room.",
-          "Planning poker exists to stop that. Everyone picks, and the cards turn over together.",
-        ],
-      },
-      {
-        heading: "My contribution",
-        paragraphs: [
-          "I built an open-source web app for that meeting. A team joins a room, votes, and sees the cards at the same time.",
-        ],
-      },
-      {
-        heading: "System architecture",
-        paragraphs: [
-          "The interface is a React application. Firebase is the realtime store, so a vote written by one person shows up for the room without a separate socket server that I would have had to host.",
-          "Votes stay hidden until the reveal. The live site is the same app, hosted on Firebase Hosting.",
-        ],
-      },
-      {
-        heading: "Key engineering decisions",
-        paragraphs: [],
-        decisions: [
-          {
-            title: "Hide the numbers until reveal",
-            body: "Anonymous votes and a simultaneous reveal are the product. Everything else is there to support that moment.",
-          },
-          {
-            title: "Firebase for presence",
-            body: "A hosted realtime store kept the project small. I did not need to operate a presence server to get a shared room.",
-          },
-          {
-            title: "A link is the invitation",
-            body: "The app is public on the web, so a team can open a room without installing anything.",
-          },
-        ],
-      },
-      {
-        heading: "Challenges and trade-offs",
-        paragraphs: [
-          "It is a meeting tool, not an agile suite. It does not manage a backlog, and I am not going to pretend a card vote is a project-management platform.",
-          "Firebase is a real dependency. Leaving it later would mean replacing both the data and the hosting.",
-        ],
-      },
-      {
-        heading: "Results",
-        paragraphs: [
-          "I do not have public usage numbers, and I am not going to invent them.",
-          "The app is on the web at the live link, and the source is on GitHub.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "price-tracker",
-    title: "Price Tracker",
-    summary:
-      "A small full-stack app that follows cryptocurrency prices and pushes updates to the page.",
-    description:
-      "React on the front, Express and MongoDB behind it, with Socket.IO carrying price updates from Coinwatch.",
-    period: "2024",
-    role: "Personal project",
-    categories: ["full-stack"],
-    featured: false,
-    technologies: ["TypeScript", "React", "Express", "MongoDB", "Socket.IO"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/ganeshpc/price-tracker",
-      },
-    ],
-    flow: [
-      {
-        title: "Coinwatch",
-        detail: "The external price feed. The backend reads it with an API key.",
-      },
-      {
-        title: "API",
-        detail: "Express and Mongoose store what the tracker needs in MongoDB.",
-      },
-      {
-        title: "Page",
-        detail: "A React and Redux interface. Socket.IO pushes updates to the open page.",
-      },
-    ],
-    diagramCaption:
-      "Docker Compose runs the frontend, the API, and MongoDB together. There is no public deployment.",
-    sections: [
-      {
-        heading: "Problem and context",
-        paragraphs: [
-          "I wanted a small product with a real external feed, a database, and a page that updates without a refresh.",
-        ],
-      },
-      {
-        heading: "My contribution",
-        paragraphs: [
-          "I built both sides: a TypeScript React app and an Express API, plus the Compose file that runs them with MongoDB.",
-        ],
-      },
-      {
-        heading: "System architecture",
-        paragraphs: [
-          "The backend talks to the Coinwatch API, stores data with Mongoose, and emits updates over Socket.IO. The frontend is React with Redux, built with Vite. Docker Compose is the way the repository expects you to run it.",
-        ],
-      },
-      {
-        heading: "Key engineering decisions",
-        paragraphs: [],
-        decisions: [
-          {
-            title: "Push, don't poll the page",
-            body: "Socket.IO carries updates to an open browser so the page is not on a timer of its own.",
-          },
-          {
-            title: "One Compose file",
-            body: "The frontend, API, and database start together, which is the whole operations story this project needs.",
-          },
-        ],
-      },
-      {
-        heading: "Challenges and trade-offs",
-        paragraphs: [
-          "The feed is a third party. The tracker is only as current as that API, and the repository expects a Coinwatch key.",
-          "There is no public site for it. The screenshots in the repository are the UI record.",
-        ],
-      },
-      {
-        heading: "Results",
-        paragraphs: [
-          "No accuracy or latency numbers are published.",
-          "What exists is a working local stack: a price feed, a store, and a page that receives updates over a socket.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "key-value-store",
-    title: "Key-Value Store",
-    summary:
-      "A small key-value service with TTL expiry, a SQLite write-ahead log, and a command-line client.",
-    description:
-      "An in-memory map in front of SQLite, with a REST API and a CLI for put and get.",
-    period: "2026",
-    role: "Personal project",
-    categories: ["backend"],
-    featured: false,
-    technologies: ["Java", "Spring Boot", "SQLite"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/ganeshpc/KeyValueStore",
-      },
-    ],
-    flow: [
-      {
-        title: "CLI or HTTP",
-        detail: "A small command-line tool and a REST API both talk to the same server.",
-      },
-      {
-        title: "Memory",
-        detail: "Reads hit an in-memory map guarded for concurrent access.",
-      },
-      {
-        title: "SQLite",
-        detail: "A write-ahead log keeps the data so a restart can recover it. Keys can expire.",
-      },
-    ],
-    diagramCaption:
-      "The repository describes TTL expiry, SQLite with WAL, and a CLI. I am not adding benchmark numbers the code does not publish.",
-    sections: [
-      {
-        heading: "Problem and context",
-        paragraphs: [
-          "A useful key-value service has to answer concurrent reads, forget expired keys, and come back after the process dies.",
-        ],
-      },
-      {
-        heading: "My contribution",
-        paragraphs: [
-          "I built the server and the CLI in Java. The server is a Spring Boot process. The CLI is a separate tool that calls it.",
-        ],
-      },
-      {
-        heading: "System architecture",
-        paragraphs: [
-          "Reads are served from an in-memory map, with the database as the durable copy. SQLite runs with a write-ahead log so a crash can recover state. Keys carry a TTL and are evicted when they expire. The HTTP API and the CLI are two ways into the same server.",
-        ],
-      },
-      {
-        heading: "Key engineering decisions",
-        paragraphs: [],
-        decisions: [
-          {
-            title: "Memory in front, SQLite behind",
-            body: "The hot path stays in memory. Durability is the database, not a second cache process.",
-          },
-          {
-            title: "WAL for restart",
-            body: "The write-ahead log is how the project recovers after the process stops. There is no separate replication story.",
-          },
-        ],
-      },
-      {
-        heading: "Challenges and trade-offs",
-        paragraphs: [
-          "SQLite is the right size for one process. It is not a distributed store, and the project does not pretend otherwise.",
-          "The README describes the features above. It does not include a measured latency or a crash-recovery test result I can quote.",
-        ],
-      },
-      {
-        heading: "Results",
-        paragraphs: [
-          "No latency or throughput figures are published.",
-          "The repository is a single-process store with expiry, a durable log, an HTTP API, and a CLI.",
-        ],
-      },
-    ],
-  },
 ];
 
 export const projectFilters = [
   { id: "all", label: "All" },
+  { id: "ai", label: "Applied AI" },
   { id: "backend", label: "Backend" },
   { id: "full-stack", label: "Full stack" },
   { id: "systems", label: "Systems" },

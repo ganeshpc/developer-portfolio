@@ -12,8 +12,8 @@ export async function HeroCopy() {
       <p className="eyebrow">{profile.eyebrow}</p>
       <h1 className="mt-4 text-[2.35rem] leading-[1.02] font-semibold tracking-[-0.045em] text-text sm:text-[2.6rem] lg:text-[3rem] xl:text-[3.25rem]">
         <span className="lg:block">Building</span>{" "}
-        <span className="lg:block">scalable systems</span>{" "}
-        <span className="hero-kicker lg:text-headline-muted">and useful products.</span>
+        <span className="lg:block">reliable backends</span>{" "}
+        <span className="hero-kicker lg:text-headline-muted">and applied AI.</span>
       </h1>
       <p className="mt-5 max-w-md text-[15px] leading-7 text-secondary">
         {experienceSummary(years)}

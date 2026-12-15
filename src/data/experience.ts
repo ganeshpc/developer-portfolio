@@ -1,25 +1,23 @@
 import type { Role } from "@/types/content";
 
 /**
- * Dates, titles, and metrics follow Ganesh Chincholkar's résumé.
- * Citi is printed as June 2025 with no end month, so none is shown here.
- * xAI ended September 2026.
+ * Dates, titles, and wording follow Ganesh Chincholkar's résumés
+ * (career repo, resume/src). xAI and Citi overlap in 2026; both are listed.
  */
 export const experience: Role[] = [
   {
     logo: "/logos/xai.svg",
     company: "xAI",
-    title: "Fullstack Engineering Specialist",
+    title: "Fullstack Engineering Specialist (Independent Contractor)",
     start: "January 2026",
-    end: "September 2026",
+    end: "October 2026",
     location: "Remote",
     summary:
-      "Coding data for AI model training, from full-stack engineering work and hard programming problems.",
+      "Evaluating AI-generated code for model training, alongside full-stack development work.",
     contributions: [
-      "Created high-quality coding data for AI model training, using full-stack engineering work and practical development experience.",
-      "Challenged LLMs with complex programming tasks and edge cases to test problem solving, code correctness, and whether an answer met the technical requirements.",
-      "Developed and solved programming problems that needed analytical reasoning, robust implementations, and attention to edge cases.",
-      "Reviewed technical solutions for gaps in correctness, implementation quality, and reasoning.",
+      "Evaluated AI-generated code and programming solutions for correctness, quality, and adherence to requirements, for AI model training and evaluation workflows.",
+      "Reviewed programming responses for technical accuracy, implementation quality, and problem-solving approach.",
+      "Worked on programming problems and solutions used in evaluation, alongside full-stack development work.",
     ],
   },
   {
@@ -27,14 +25,15 @@ export const experience: Role[] = [
     company: "Citi",
     title: "Java Fullstack Developer",
     start: "June 2025",
+    end: "October 2026",
     location: "Pune, India",
     summary:
-      "Enterprise Java batch work, a fault-tolerant notification system, and tests around a legacy codebase.",
+      "An LLM-powered incident investigation agent, a Kafka notification microservice, and a batch migration to Spring Batch.",
     contributions: [
-      "Led the migration of enterprise batch workloads from a licensed AIS Modeler tool to Spring Batch, including a modular framework for scheduling, retries, and monitoring, reducing vendor dependency and driving long-term cost savings.",
-      "Designed and implemented a fault-tolerant email notification system with retries and batch reprocessing, cutting notification failures by 80% and making workflow-based messages to users more reliable.",
-      "Built Excel export with localization, so users in different regions could download data in the form they needed.",
-      "Developed and maintained unit tests for a large legacy Java codebase. The tests covered tightly coupled classes without a broad refactor, so features could ship more safely.",
+      "Initiated and led an LLM-powered incident investigation agent (Python, Gemini) that correlates application logs, batch job history, and release data to find likely root causes of batch failures. In UAT it cut investigation time from 2–3 hours to about 10 minutes and found the correct root cause in 7 of 10 test failures.",
+      "Initiated the migration of enterprise batch workloads from a licensed AIS Modeler tool to Spring Batch, designing a modular batch framework with scheduling, retries, and monitoring, and trained coworkers to migrate batch jobs.",
+      "Owned an email notification microservice end to end, from design decisions to implementation: fault-tolerant processing of Kafka email events with retries, cutting failed notifications by 80%.",
+      "Wrote and maintained unit tests (JUnit) for a large legacy Java codebase, with test strategies for tightly coupled classes that could not be refactored, so features could ship more safely.",
     ],
   },
   {
@@ -45,16 +44,14 @@ export const experience: Role[] = [
     end: "June 2025",
     location: "Pune, India",
     summary:
-      "Full-stack work on 3D viewing, PLMX file generation, file services, and delivery.",
+      "An LLM-based service plan generator, 3D viewing, PLMX file generation, file services, and delivery.",
     contributions: [
-      "Started AI-driven automation for service plan creation, which cut manual effort in that workflow.",
-      "Built a React-based 3D file viewer, cutting infrastructure cost by 50% and load times by 40%.",
-      "Developed a Spring Boot microservice for PLMX file generation, for scalable offline 3D visualization.",
-      "Optimized 3D animation pipelines. Load times fell from minutes to seconds through the REST APIs and the data handling behind them.",
-      "Created reusable 3D web components so the same viewing pieces could be used in more than one application.",
-      "Engineered a Node.js and Express cache file server for large uploads and downloads, plus metadata management.",
-      "Reached 93% unit test coverage with Jest, and cut production issues by 60%.",
-      "Dockerized services and added CI/CD pipelines on Linux, cutting deployment time by 70%.",
+      "Built an LLM-based service plan generator in Python: product data is supplied as context, the model proposes candidate service plans, and users pick one as a starting point and refine it, cutting the time users spent on service plans by 50%.",
+      "Built a scalable React-based 3D file viewer, reducing infrastructure costs by 50% and load times by 40%.",
+      "Developed a Spring Boot microservice for PLMX file generation, enabling scalable and resilient offline 3D visualization.",
+      "Optimized 3D animation pipelines through efficient REST APIs and data handling, cutting load times from minutes to seconds.",
+      "Engineered a Node.js and Express cache file server for large file uploads and downloads and metadata management, and created reusable 3D web components shared across multiple applications.",
+      "Achieved 93% unit test coverage with Jest, reducing production issues by 60%. Dockerized services and built CI/CD pipelines on Linux, reducing deployment time by 70%.",
     ],
   },
   {
@@ -65,11 +62,10 @@ export const experience: Role[] = [
     end: "June 2021",
     location: "Bangalore, India",
     summary:
-      "Draxlr's Vue interface, query snapshots, payments, and the REST APIs behind them.",
+      "Query snapshots, payments, and the REST APIs behind Draxlr, a data visualization product.",
     contributions: [
-      "Developed Draxlr's Vue.js interface for responsive data visualization.",
-      "Built query snapshots that refresh on a schedule through BullMQ jobs, in a microservices architecture.",
-      "Integrated Stripe payments, and raw query support for PostgreSQL and MongoDB.",
+      "Built auto-updating query snapshots with BullMQ cron jobs in a microservices architecture for Draxlr.",
+      "Integrated Stripe payments and raw query support for PostgreSQL and MongoDB.",
       "Designed and maintained backend REST APIs with Node.js and Express.",
     ],
   },

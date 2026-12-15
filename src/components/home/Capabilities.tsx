@@ -1,9 +1,9 @@
-import { Cloud, Layers, Server, Workflow } from "lucide-react";
+import { Cloud, Server, Sparkles, Workflow } from "lucide-react";
 import { capabilities } from "@/data/profile";
 
 const icons = {
   server: Server,
-  layers: Layers,
+  sparkles: Sparkles,
   cloud: Cloud,
   workflow: Workflow,
 } as const;

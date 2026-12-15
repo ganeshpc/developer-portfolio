@@ -27,13 +27,14 @@ export async function ImpactBanner() {
             About me
           </p>
           <h2 className="mt-3 text-[clamp(1.85rem,2.5vw,2.45rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
-            Developer focused
+            I own problems
             <br />
-            on real-world impact.
+            end to end.
           </h2>
           <p className="mt-3 max-w-md text-sm leading-6 text-white/75">
-            I like problems that stay understandable when something fails: the
-            API, the data, and the step that has to happen next.
+            From design decisions to implementation: an LLM agent I started
+            and took through UAT, and a notification service that cut failed
+            sends by 80%.
           </p>
         </div>
         <dl className="grid grid-cols-3 gap-3 sm:gap-6">

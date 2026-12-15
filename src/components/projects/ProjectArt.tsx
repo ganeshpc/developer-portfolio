@@ -30,60 +30,23 @@ function Node({
 }
 
 export function ProjectArt({ slug }: { slug: string }) {
-  if (slug === "price-tracker") {
-    return (
-      <Frame>
-        <svg viewBox="0 0 280 140" className="h-full w-full" aria-hidden>
-          <rect x="8" y="8" width="264" height="124" rx="12" fill="white" />
-          <path
-            d="M28 100 C 60 100, 70 70, 100 72 S 140 40, 168 48 210 86 250 36"
-            fill="none"
-            stroke="#60A5FA"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M28 108 C 70 108, 90 90, 120 92 S 170 70, 250 64"
-            fill="none"
-            stroke="#34D399"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Frame>
-    );
-  }
-
-  if (slug === "planning-with-poker") {
-    return (
-      <Frame>
-        <div className="grid w-full max-w-[240px] grid-cols-3 gap-2">
-          {["5", "8", "?"].map((card) => (
-            <div
-              key={card}
-              className="flex aspect-[3/4] items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-lg font-medium text-[#1E3A5F]"
-            >
-              {card}
-            </div>
-          ))}
-        </div>
-      </Frame>
-    );
-  }
-
-  if (slug === "key-value-store") {
+  if (slug === "ai-incident-investigation-platform") {
     return (
       <Frame>
         <div className="flex items-center gap-2">
-          <Node label="CLI" tone="slate" />
+          <div className="flex flex-col gap-1.5">
+            <Node label="Logs" tone="slate" />
+            <Node label="Job history" tone="slate" />
+            <Node label="Releases" tone="slate" />
+          </div>
           <span className="text-[#94A3B8]" aria-hidden>
             →
           </span>
-          <Node label="Memory" tone="blue" />
+          <Node label="LLM agent" tone="blue" />
           <span className="text-[#94A3B8]" aria-hidden>
             →
           </span>
-          <Node label="SQLite" tone="green" />
+          <Node label="Cited report" tone="green" />
         </div>
       </Frame>
     );

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ganesh Chincholkar, software engineer";
+export const alt = "Ganesh Chincholkar, backend and applied AI engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
             textTransform: "uppercase",
           }}
         >
-          Software engineer
+          Backend & applied AI engineer
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
               maxWidth: 920,
             }}
           >
-            Building scalable systems and useful products.
+            Building reliable backends and applied AI.
           </div>
           <div style={{ marginTop: 28, fontSize: 28, color: "#64748B" }}>
             Ganesh Chincholkar
