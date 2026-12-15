@@ -15,6 +15,8 @@ export const projects: Project[] = [
       "An LLM-assisted platform that gathers evidence about a failed batch job and writes a report that cites it.",
     description:
       "A public rebuild, on synthetic data, of the incident investigation agent I started and led at Citi.",
+    highlight:
+      "Citi version in UAT: 2–3 hours down to ~10 minutes, correct root cause in 7 of 10.",
     period: "2026",
     role: "Personal project",
     categories: ["ai", "backend"],
@@ -111,6 +113,8 @@ export const projects: Project[] = [
       "A Java workflow engine that keeps a multi-step order saga durable across process restarts.",
     description:
       "Orchestrates a linear order saga with PostgreSQL as the source of truth, a worker process, and Kafka as transport.",
+    highlight:
+      "Saga compensation, idempotent starts, and an append-only history in PostgreSQL.",
     period: "2026",
     role: "Personal project",
     categories: ["systems", "backend"],
@@ -208,6 +212,8 @@ export const projects: Project[] = [
       "A pipeline that builds a React repository from its GitHub URL and serves the result.",
     description:
       "Sign in, submit a repository URL, and a separate build service clones, builds, and stores the static output.",
+    highlight:
+      "A repository URL goes in; a build, an S3 upload, and a log stream come out.",
     period: "2024",
     role: "Personal project",
     categories: ["systems", "full-stack"],
@@ -295,27 +301,10 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectFilters = [
-  { id: "all", label: "All" },
-  { id: "ai", label: "Applied AI" },
-  { id: "backend", label: "Backend" },
-  { id: "full-stack", label: "Full stack" },
-  { id: "systems", label: "Systems" },
-] as const;
-
-export type ProjectFilter = (typeof projectFilters)[number]["id"];
-
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
 export function getFeaturedProjects() {
   return projects.filter((project) => project.featured);
-}
-
-export function filterProjects(filter: ProjectFilter) {
-  if (filter === "all") return projects;
-  return projects.filter((project) =>
-    project.categories.includes(filter as ProjectCategory),
-  );
 }

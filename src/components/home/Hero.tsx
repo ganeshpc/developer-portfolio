@@ -39,14 +39,14 @@ export async function HeroCopy() {
 export function HeroPhoto() {
   return (
     <figure className="relative">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] sm:aspect-[5/4] lg:mr-32 lg:aspect-square lg:rounded-[28px]">
+      <div className="relative aspect-square max-w-[22rem] overflow-hidden rounded-[24px] sm:aspect-[5/4] sm:max-w-none lg:mr-32 lg:aspect-square lg:rounded-[28px]">
         <Image
-          src={publicPath("/images/ridge.jpg")}
-          alt="A person with a backpack sits on a ridge above a lake and forest at sunrise."
+          src={publicPath("/images/portrait.jpg")}
+          alt="Portrait of Ganesh Chincholkar."
           fill
           priority
           sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-cover object-[center_72%] lg:object-[68%_66%]"
+          className="object-cover object-[center_30%]"
         />
       </div>
       <figcaption className="pointer-events-none absolute top-1 right-0 hidden w-[7.75rem] text-right lg:block">

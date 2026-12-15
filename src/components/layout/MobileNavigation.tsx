@@ -4,14 +4,20 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { posts } from "@/data/posts";
 
-export const navItems = [
+const allNavItems = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
   { href: "/blog", label: "Blog" },
 ] as const;
+
+/** The Blog link appears once there is at least one post. */
+export const navItems = allNavItems.filter(
+  (item) => item.href !== "/blog" || posts.length > 0,
+);
 
 export function isCurrent(pathname: string, href: string) {
   if (href === "/") return pathname === "/";

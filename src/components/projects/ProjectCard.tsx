@@ -21,6 +21,9 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-secondary">
             {project.description}
           </p>
+          <p className="mt-2 text-[13px] leading-5 font-medium text-text">
+            {project.highlight}
+          </p>
           <div className="mt-auto flex items-end justify-between gap-3 pt-4">
             <div className="min-w-0 flex-1">
               <TechnologyList items={project.technologies.slice(0, 3)} />

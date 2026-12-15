@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/projects",
     "/experience",
-    "/blog",
+    ...(posts.length > 0 ? ["/blog"] : []),
     ...projects.map((project) => `/projects/${project.slug}`),
     ...posts.map((post) => `/blog/${post.slug}`),
   ];

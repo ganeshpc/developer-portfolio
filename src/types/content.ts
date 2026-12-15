@@ -26,6 +26,8 @@ export type Project = {
   title: string;
   summary: string;
   description: string;
+  /** One line of outcome shown on the project card. */
+  highlight: string;
   period: string;
   role: string;
   categories: ProjectCategory[];

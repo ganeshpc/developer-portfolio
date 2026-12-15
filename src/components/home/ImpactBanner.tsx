@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { getYearsOfExperience } from "@/lib/experience-years";
-import { projects } from "@/data/projects";
 import { publicPath } from "@/lib/site";
 
 export async function ImpactBanner() {
   const years = await getYearsOfExperience();
   const stats = [
     { value: `${years}+`, label: "Years of experience" },
-    { value: String(projects.length), label: "Public projects" },
-    { value: "∞", label: "Still learning" },
+    { value: "10 min", label: "Incident investigation, down from 2–3 hours" },
+    { value: "80%", label: "Fewer failed notifications" },
   ];
 
   return (
